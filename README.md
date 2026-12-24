@@ -9,6 +9,7 @@
 | Skill | 说明 |
 |-------|------|
 | [android-mirror-ios](./android-mirror-ios/) | - Forces Android UI/UX to fully replicate the iOS counterpart with no style innovation; Kotlin-fi… |
+| [auto-multi-agent](./auto-multi-agent/) | 依据分析的任务情况全局自动使用多个智能体执行：先快速研判目标可否按路径/职责切开，再并行启动写隔离的 Task 子代理，最后由父代理合并验收。 |
 | [auto-rd-loop](./auto-rd-loop/) | - 依据本机资源启动自动研发Loop，任务时间间隔依据硬件配置自动设定。 Probes local CPU/RAM/load, picks a loop interval, then arms … |
 | [cn-video-download](./cn-video-download/) | - Downloads videos from Bilibili (B站), Douyin (抖音), and WeChat Channels (微信视频号) to local MP4 file… |
 | [compressed-pdf](./compressed-pdf/) | - Compress PDF files to a target size (default 4.2MB) by recompressing embedded images with PyMuP… |
@@ -18,7 +19,8 @@
 | [docker-compose-package](./docker-compose-package/) | - Rebuilds and redeploys local services via Docker Compose (--build / up -d). Use when the user s… |
 | [git-release-branch-tag](./git-release-branch-tag/) | - Commit and push, detect the latest version, create the next incremental release branch and same-named tag, then checkout the default branch. |
 | [open_with_wechat_dev_tools](./open_with_wechat_dev_tools/) | - Opens a WeChat mini program (uni-app mp-weixin) in WeChat Developer Tools (微信开发者工具). Parses a f… |
-| [parallel-agent-orchestrate](./parallel-agent-orchestrate/) | - Decomposes a user prompt into isolated parallel subagent tasks, runs them concurrently via Task… |
+| [parallel-agent-orchestrate](./parallel-agent-orchestrate/) | Execution engine for auto-multi-agent. Decomposes a user prompt into isolated parallel subagent tasks, then merges results without cross-interference. |
+| [persistent-process-pool](./persistent-process-pool/) | Implements a long-lived ProcessPoolExecutor for CPU/GPU-heavy batch image or ML jobs so workers and models stay warm across ticks. |
 | [project-analysis](./project-analysis/) | Use when asked to analyze, onboard, reverse-engineer, document, evaluate, audit, or plan non-triv… |
 | [release-milestone](./release-milestone/) | - When a milestone or Phase completes, commit and push work, create branch releases/v{version}, t… |
 | [repo_graph](./repo_graph/) | - Reads and understands a repository's structure, uses CodeGraph to map modules and relationships… |
@@ -26,6 +28,8 @@
 | [summary-daily-work-hl-tender](./summary-daily-work-hl-tender/) | - 为 hl-tender 项目生成六段式 IT 工程师工作日报，并写入月度绩效软件组日报目录。 Use when the user says summary-daily-work-hl-ten… |
 | [summary-work](./summary-work/) | - Summarizes the current session into goal, completed work, key decisions, remaining issues, and … |
 | [summary-work-coding](./summary-work-coding/) | - Summarizes coding work in a fixed four-part report: what changed, which files, why each file ch… |
+| [sync-all-repos-to-branch](./sync-all-repos-to-branch/) | Detect all git repositories in the workspace, ensure each is on a target branch and updated to the latest remote tip. |
+| [tech-blog-multiplatform](./tech-blog-multiplatform/) | Writes one canonical technical article and renders platform-specific Markdown for CSDN, Juejin, Jianshu, Cnblogs, SegmentFault, Aliyun Developer, GitHub, WeChat, Dev.to, Hashnode, and Medium. |
 | [token-cost](./token-cost/) | - Global Cursor per-turn Token usage reporter. Use when the user asks for token usage, Token 用量, … |
 | [youdaonote-todo-sync](./youdaonote-todo-sync/) | Sync project backlog todos to Youdao Cloud Notes (有道云笔记) via youdaonote CLI—push new items to a t… |
 
@@ -46,7 +50,7 @@ cp -R <skill-name> /path/to/project/.cursor/skills/
 一次性安装全部：
 
 ```bash
-for d in android-mirror-ios auto-rd-loop cn-video-download compressed-pdf crisp-prompt csdn-tech-blog deplop-aliyun-ecs docker-compose-package git-release-branch-tag open_with_wechat_dev_tools parallel-agent-orchestrate project-analysis release-milestone repo_graph summary-daily-work summary-daily-work-hl-tender summary-work summary-work-coding token-cost youdaonote-todo-sync; do
+for d in android-mirror-ios auto-multi-agent auto-rd-loop cn-video-download compressed-pdf crisp-prompt csdn-tech-blog deplop-aliyun-ecs docker-compose-package git-release-branch-tag open_with_wechat_dev_tools parallel-agent-orchestrate persistent-process-pool project-analysis release-milestone repo_graph summary-daily-work summary-daily-work-hl-tender summary-work summary-work-coding sync-all-repos-to-branch tech-blog-multiplatform token-cost youdaonote-todo-sync; do
   cp -R "$d" ~/.cursor/skills/
 done
 ```
@@ -66,6 +70,7 @@ Copy-Item -Recurse <skill-name> path\to\project\.cursor\skills\
 ```powershell
 $skills = @(
   'android-mirror-ios',
+  'auto-multi-agent',
   'auto-rd-loop',
   'cn-video-download',
   'compressed-pdf',
@@ -76,6 +81,7 @@ $skills = @(
   'git-release-branch-tag',
   'open_with_wechat_dev_tools',
   'parallel-agent-orchestrate',
+  'persistent-process-pool',
   'project-analysis',
   'release-milestone',
   'repo_graph',
@@ -83,6 +89,8 @@ $skills = @(
   'summary-daily-work-hl-tender',
   'summary-work',
   'summary-work-coding',
+  'sync-all-repos-to-branch',
+  'tech-blog-multiplatform',
   'token-cost',
   'youdaonote-todo-sync'
 )

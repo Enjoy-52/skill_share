@@ -11,6 +11,8 @@ description: >-
 
 跨项目复用的 **CSDN / 技术博客文章模板**：统一页脚（联系方式、版权声明、更新记录、系列导航），正文由 Agent 按项目内容撰写。
 
+多平台或一次性生成请改用 [tech-blog-multiplatform](../tech-blog-multiplatform/SKILL.md)。本 skill 继续用于只渲染 CSDN 页脚和单篇 CSDN 文稿。
+
 Skill 路径：`~/.cursor/skills/csdn-tech-blog/`  
 Windows：`%USERPROFILE%\.cursor\skills\csdn-tech-blog\`
 

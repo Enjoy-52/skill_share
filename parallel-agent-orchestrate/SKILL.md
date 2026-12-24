@@ -3,10 +3,10 @@ name: parallel-agent-orchestrate
 description: >-
   Decomposes a user prompt into isolated parallel subagent tasks, runs them
   concurrently via Task tool, then merges results without cross-interference.
-  Use when the user says 按提示词自动将任务进行分解、同时启动多个智能体并行工作、
-  最后再做结果合并、相互不影响、并行智能体、multi-agent parallel merge、
-  parallel-agent-orchestrate, or asks to split work across multiple agents
-  and consolidate at the end.
+  Execution engine for auto-multi-agent. Use when the user says 按提示词自动将任务进行分解、
+  同时启动多个智能体并行工作、最后再做结果合并、相互不影响、并行智能体、
+  multi-agent parallel merge、parallel-agent-orchestrate, or when auto-multi-agent
+  has decided to split and needs the isolation/merge protocol.
 ---
 
 # Parallel Agent Orchestrate（分解 → 并行 → 合并）
@@ -112,12 +112,13 @@ python3 ~/.cursor/skills/parallel-agent-orchestrate/scripts/decompose_stub.py \
 
 | 场景 | 用谁 |
 |------|------|
-| 复合任务要并行切开 | **本 Skill** |
+| 是否自动拆分（分析驱动） | `auto-multi-agent` |
+| 复合任务并行切开与合并协议 | **本 Skill** |
 | 定时继续同一研发目标 | `auto-rd-loop` |
 | 只部署阿里云 ECS | `deplop-aliyun-ecs` |
 | 只做仓库结构分析 | `project-analysis` / `repo_graph` |
 
-可组合：本 Skill 切出「部署」切片后，部署切片内再遵循对应 deploy Skill。
+可组合：`auto-multi-agent` 判定拆分后，用本 Skill 的 prompt/隔离/合并协议执行；部署切片内再遵循对应 deploy Skill。
 
 ## Anti-patterns
 
