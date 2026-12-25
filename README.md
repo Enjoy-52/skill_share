@@ -28,6 +28,7 @@
 | [summary-daily-work-hl-tender](./summary-daily-work-hl-tender/) | - 为 hl-tender 项目生成六段式 IT 工程师工作日报，并写入月度绩效软件组日报目录。 Use when the user says summary-daily-work-hl-ten… |
 | [summary-work](./summary-work/) | - Summarizes the current session into goal, completed work, key decisions, remaining issues, and … |
 | [summary-work-coding](./summary-work-coding/) | - Summarizes coding work in a fixed four-part report: what changed, which files, why each file ch… |
+| [summary-work-docs](./summary-work-docs/) | Summarizes completed work and stores the report in the project's `doc/` or `docs/` directory, creating a docs directory when neither exists. |
 | [sync-all-repos-to-branch](./sync-all-repos-to-branch/) | Detect all git repositories in the workspace, ensure each is on a target branch and updated to the latest remote tip. |
 | [tech-blog-multiplatform](./tech-blog-multiplatform/) | Writes one canonical technical article and renders platform-specific Markdown for CSDN, Juejin, Jianshu, Cnblogs, SegmentFault, Aliyun Developer, GitHub, WeChat, Dev.to, Hashnode, and Medium. |
 | [token-cost](./token-cost/) | - Global Cursor per-turn Token usage reporter. Use when the user asks for token usage, Token 用量, … |
@@ -50,7 +51,7 @@ cp -R <skill-name> /path/to/project/.cursor/skills/
 一次性安装全部：
 
 ```bash
-for d in android-mirror-ios auto-multi-agent auto-rd-loop cn-video-download compressed-pdf crisp-prompt csdn-tech-blog deplop-aliyun-ecs docker-compose-package git-release-branch-tag open_with_wechat_dev_tools parallel-agent-orchestrate persistent-process-pool project-analysis release-milestone repo_graph summary-daily-work summary-daily-work-hl-tender summary-work summary-work-coding sync-all-repos-to-branch tech-blog-multiplatform token-cost youdaonote-todo-sync; do
+for d in android-mirror-ios auto-multi-agent auto-rd-loop cn-video-download compressed-pdf crisp-prompt csdn-tech-blog deplop-aliyun-ecs docker-compose-package git-release-branch-tag open_with_wechat_dev_tools parallel-agent-orchestrate persistent-process-pool project-analysis release-milestone repo_graph summary-daily-work summary-daily-work-hl-tender summary-work summary-work-coding summary-work-docs sync-all-repos-to-branch tech-blog-multiplatform token-cost youdaonote-todo-sync; do
   cp -R "$d" ~/.cursor/skills/
 done
 ```
@@ -89,6 +90,7 @@ $skills = @(
   'summary-daily-work-hl-tender',
   'summary-work',
   'summary-work-coding',
+  'summary-work-docs',
   'sync-all-repos-to-branch',
   'tech-blog-multiplatform',
   'token-cost',
