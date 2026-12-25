@@ -19,7 +19,7 @@
 | [docker-compose-package](./docker-compose-package/) | - Rebuilds and redeploys local services via Docker Compose (--build / up -d). Use when the user s… |
 | [git-release-branch-tag](./git-release-branch-tag/) | - Commit and push, detect the latest version, create the next incremental release branch and same-named tag, then checkout the default branch. |
 | [open_with_wechat_dev_tools](./open_with_wechat_dev_tools/) | - Opens a WeChat mini program (uni-app mp-weixin) in WeChat Developer Tools (微信开发者工具). Parses a f… |
-| [parallel-agent-orchestrate](./parallel-agent-orchestrate/) | Execution engine for auto-multi-agent. Decomposes a user prompt into isolated parallel subagent tasks, then merges results without cross-interference. |
+| [parallel-agent-orchestrate](./parallel-agent-orchestrate/) | Execution engine for auto-multi-agent. Decomposes a user prompt into isolated parallel subagent tasks, then merges results. Supports 「按此提示词执行」to run the resolved prompt. |
 | [persistent-process-pool](./persistent-process-pool/) | Implements a long-lived ProcessPoolExecutor for CPU/GPU-heavy batch image or ML jobs so workers and models stay warm across ticks. |
 | [project-analysis](./project-analysis/) | Use when asked to analyze, onboard, reverse-engineer, document, evaluate, audit, or plan non-triv… |
 | [release-milestone](./release-milestone/) | - When a milestone or Phase completes, commit and push work, create branch releases/v{version}, t… |
